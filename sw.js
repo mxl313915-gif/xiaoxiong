@@ -1,5 +1,5 @@
 /* Offline cache for 小猫乐乐 V2 (Android & iOS PWA). Bump CACHE on releases. */
-const CACHE = 'xiaomao-v10';
+const CACHE = 'xiaomao-v11';
 const FILES = [
   './',
   './index.html',

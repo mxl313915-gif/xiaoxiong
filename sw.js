@@ -1,8 +1,26 @@
-/* Offline cache for 小熊乐乐. Bump CACHE when you want phones to drop old files. */
-const CACHE = 'xiongle-v7';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+/* Offline cache for 小猫乐乐 V2 (Android & iOS PWA). Bump CACHE on releases. */
+const CACHE = 'xiaomao-v10';
+const FILES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './css/style.css',
+  './js/data.js',
+  './js/audio.js',
+  './js/cat.js',
+  './js/games.js',
+  './js/app.js',
+  './assets/cats/cat_orange.webp',
+  './assets/cats/cat_grey.webp',
+  './assets/cats/cat_cream.webp',
+  './assets/cats/cat_calico.webp',
+  './assets/cats/cat_tuxedo.webp'
+];
 
-/* install: cache one file at a time, so a single 404 cannot break the whole install */
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -23,12 +41,11 @@ self.addEventListener('activate', e => {
   })());
 });
 
-/* online: newest file wins (network has 3 s, then we fall back to the phone's copy) */
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   let u;
-  try { u = new URL(r.url) } catch (err) { return }
+  try { u = new URL(r.url); } catch (err) { return; }
   if (u.origin !== location.origin) return;
   e.respondWith((async () => {
     const net = fetch(r, { cache: 'no-cache' }).then(res => {
